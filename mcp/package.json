@@ -1,0 +1,15 @@
+{
+  "name": "skylanders-portal-mcp",
+  "version": "0.1.0",
+  "description": "MCP server exposing a Skylanders Portal of Power to AI agents: what figure is on the portal right now?",
+  "type": "module",
+  "bin": {
+    "skylanders-portal-mcp": "server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "koffi": "^2.9.0",
+    "node-hid": "^3.1.2",
+    "zod": "^3.23.0"
+  }
+}
