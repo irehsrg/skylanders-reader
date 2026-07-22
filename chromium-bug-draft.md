@@ -1,5 +1,28 @@
 # Chromium bug draft — file at https://issues.chromium.org (component: Blink>HID)
 
+<!-- Pre-filing checklist (research done 2026-07-22):
+  1. No duplicate exists — verified via tracker search-index sweeps, WICG/webhid
+     issues, Gerrit ("HidD_SetOutputReport" appears in ZERO chromium/src CLs), and
+     tip-of-tree hid_connection_win.cc (still WriteFile-only, no fallback/timeout).
+  2. ONE issue to eyeball while signed in before submitting (title-only visible
+     anonymously): https://issues.chromium.org/issues/40198442 "HID Device instant
+     write failure". Same root cause → comment there instead; different → file new
+     and list it under Related below.
+  3. Filing guide: https://www.chromium.org/developers/how-tos/file-web-hid-bugs/
+-->
+
+## Related (include in the filing)
+
+- Possibly related: https://issues.chromium.org/issues/40198442 ("HID Device
+  instant write failure") — [confirm/adjust after viewing].
+- Input-direction analogs showing this device class is known:
+  https://github.com/WICG/webhid/issues/45 (Get_Report via control pipe, closed
+  unresolved) and https://github.com/WICG/webhid/issues/94 — this report is the
+  output-direction counterpart.
+- As of 2026-07-22, `services/device/hid/hid_connection_win.cc` (main) contains no
+  occurrence of `HidD_SetOutputReport`/`IOCTL_HID_SET_OUTPUT_REPORT`; `PlatformWrite`
+  is an overlapped `WriteFile` with no fallback and no timeout.
+
 **Title:** WebHID: sendReport() hangs forever on Windows for devices that only
 accept output reports via the control pipe (Set_Report)
 
