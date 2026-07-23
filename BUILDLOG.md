@@ -37,7 +37,7 @@ The portal's descriptor advertises an interrupt OUT endpoint, but the firmware d
 
 Chromium's Windows backend, meanwhile — `services/device/hid/hid_connection_win.cc` — implements `sendReport()` with `WriteFile` only. Interrupt OUT path, no control-pipe fallback, and evidently no timeout on the path my device takes. Which explains everything I saw: the first write fails fast when the endpoint stalls, and subsequent writes hang forever.
 
-That's the whole story in one sentence: **the device only speaks control-pipe, Chromium on Windows only writes interrupt-OUT, and the failure mode is a promise that never settles.** Native tools solved this years ago; the web platform just doesn't expose the mechanism. I wrote it up as a Chromium bug report — reproduction device, exact steps, the suggested fix (fall back to `IOCTL_HID_SET_OUTPUT_REPORT` when `WriteFile` fails, or at minimum reject the promise instead of leaving it pending forever) — because the right long-term fix belongs upstream, not in my app.
+That's the whole story in one sentence: **the device only speaks control-pipe, Chromium on Windows only writes interrupt-OUT, and the failure mode is a promise that never settles.** Native tools solved this years ago; the web platform just doesn't expose the mechanism. I filed it upstream as [Chromium issue 538197145](https://issues.chromium.org/issues/538197145) — reproduction device, exact steps, the suggested fix (fall back to `IOCTL_HID_SET_OUTPUT_REPORT` when `WriteFile` fails, or at minimum reject the promise instead of leaving it pending forever) — because the right long-term fix belongs upstream, not in my app.
 
 ## The workaround: Portal Station
 
