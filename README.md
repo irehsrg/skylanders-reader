@@ -36,6 +36,9 @@ To make it work everywhere, scanning can run through a tiny local helper (the
 serves the web UI over `http://localhost` so there's no HTTPS/mixed-content
 issue. On portals/platforms where WebHID's write path works, no helper is needed.
 
+The full debugging story — from the first stalled write to the Portal Station
+workaround — is in [BUILDLOG.md](BUILDLOG.md).
+
 ## Using it
 
 - **Browse & track anywhere** — open the site, sign in, build your collection. No
