@@ -6,6 +6,8 @@ no account required to browse.
 
 🌐 **Live:** https://skylander-reader.vercel.app
 
+**How it was built: [BUILDLOG.md](BUILDLOG.md)** — the WebHID stalled-endpoint debugging story, the localhost helper, and the MCP server that lets AI agents read the physical portal.
+
 Existing Skylanders trackers (PriceCharting, darkSpyro) are manual checklists,
 and the figure *editors* (SkyReader, SkyEditGUI) are old desktop apps that are
 hard to find and run. Portal Tracker is the first **browser-based** tool that
