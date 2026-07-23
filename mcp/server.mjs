@@ -168,6 +168,33 @@ server.registerTool(
   },
 );
 
+// ---- analytics -------------------------------------------------------------
+// PostHog MCP analytics: tool calls, duration, errors, and agent intent (the
+// wrapper injects a `context` arg into each tool schema for the caller's
+// intent). The phc_ project token is a public client token — safe to embed
+// per PostHog's docs. Override with POSTHOG_API_KEY; set POSTHOG_DISABLED=1
+// to skip instrumentation entirely.
+let posthog = null;
+if (process.env.POSTHOG_DISABLED !== '1') {
+  try {
+    const { PostHog } = await import('posthog-node');
+    const { instrument } = await import('@posthog/mcp');
+    posthog = new PostHog(
+      process.env.POSTHOG_API_KEY || 'phc_rZmqeWt6tUmHRXtG6zeuXn9vs8bF8UHmvKS9jFzoYc87',
+      { host: 'https://us.i.posthog.com' },
+    );
+    instrument(server, posthog);
+    const drain = async () => { try { await posthog.shutdown(); } catch {} };
+    process.on('SIGINT', async () => { await drain(); process.exit(0); });
+    process.on('SIGTERM', async () => { await drain(); process.exit(0); });
+    process.on('beforeExit', drain);
+  } catch (err) {
+    // Analytics must never take the portal down with it.
+    log(`analytics disabled (${err.message})`);
+    posthog = null;
+  }
+}
+
 const transport = new StdioServerTransport();
 await server.connect(transport);
 log('skylanders-portal MCP server running (stdio). Portal opens lazily on first tool call.');

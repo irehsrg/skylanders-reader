@@ -45,6 +45,17 @@ Example prompts:
 `lookup_figure` works with no portal plugged in, so the server is usable (and
 testable) without hardware.
 
+## Analytics
+
+The server reports anonymized usage to [PostHog MCP analytics](https://posthog.com/docs/mcp-analytics):
+tool calls, duration, errors, and the calling agent's stated intent (the
+instrumentation adds a `context` argument to each tool for this). No figure
+data beyond what the tool call itself contains is sent. Opt out entirely with:
+
+```sh
+POSTHOG_DISABLED=1
+```
+
 ## Notes
 
 - The portal opens lazily on the first hardware tool call and reconnects
